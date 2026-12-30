@@ -2,7 +2,7 @@
 
 A free, privacy-first web app that turns your Poweramp listening history into a shareable, Wrapped-style recap. Analyze `.poweramp-backup` or `.zip` files, explore your library, and export HD recap slides—all in your browser.
 
-> **Interface:** Spanish. The app is designed to be visual and easy to navigate.
+> **Languages:** Español, English, Português, and Français.
 >
 > **Web app:** [Poweramp Recap on GitHub Pages](https://darwinvelasco0505-boop.github.io/poweramp-recap/) — deployment is pending until the app files are published and GitHub Pages is enabled.
 
@@ -14,6 +14,11 @@ A free, privacy-first web app that turns your Poweramp listening history into a 
 - No account is required.
 
 ## Features
+
+### Four languages
+
+- Choose between **Español, English, Português, or Français** from the language selector in the header.
+- Your language preference is saved locally in `localStorage`.
 
 ### Analyze your backups
 
