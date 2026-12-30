@@ -670,6 +670,8 @@
           <option value="en">English</option>
           <option value="pt">Português</option>
           <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+          <option value="it">Italiano</option>
         </select>
         <button type="button" id="header-home-btn" data-action="go-home" class="btn-secondary btn-sm hidden">Cambiar archivo</button>
       </div>
@@ -978,17 +980,28 @@
       azul:      { bg: "linear-gradient(155deg,#082f49 0%,#09090b 48%,#1e3a8a 100%)", accent: "#38bdf8", badgeBg: "rgba(56,189,248,.2)",  border: "rgba(56,189,248,.45)",  swatch: "#38bdf8" },
     };
 
+    const SUPPORTED_LANGUAGES = ["es", "en", "pt", "fr", "de", "it"];
     const I18N = {
       en: {
         "Poweramp Recap": "Poweramp Recap",
+        "Idioma": "Language",
         "Resumen Musical HD · 100% Local": "HD Music Recap · 100% Local",
         "Cambiar archivo": "Change file",
         "Arte HD...": "HD artwork...",
         "Error detectado": "Error detected",
         "Error desconocido": "Unknown error",
+        "Suma estricta de (duración real × reproducciones) sin estimaciones.": "Strict sum of (actual duration × plays), with no estimates.",
+        "Tiempo Total Exacto": "Exact Total Time",
+        "Canciones Verificadas": "Verified Songs",
+        "minutos": "minutes",
+        "⚖️ Modo Comparador": "⚖️ Comparison Mode",
+        "Recap del Periodo": "Period Recap",
         "Desglose Exacto de Horas": "Exact Listening-Time Breakdown",
+        "⏱️ Desglose Exacto de Horas": "⏱️ Exact Listening-Time Breakdown",
         "Canciones sin duración (escribe mm:ss para sumarlas):": "Songs without duration (enter mm:ss to add them):",
+        "⚠️ Canciones sin duración (escribe mm:ss para sumarlas):": "⚠️ Songs without duration (enter mm:ss to add them):",
         "Top canciones verificadas (duración × plays):": "Top verified songs (duration × plays):",
+        "✅ Top canciones verificadas (duración × plays):": "✅ Top verified songs (duration × plays):",
         "Backup Fusionado Listo": "Merged Backup Ready",
         "Canciones sumadas": "Songs merged",
         "Nuevas (solo en viejo)": "New (only in older backup)",
@@ -1110,7 +1123,6 @@
         "Siguiente: ¡Tu Póster 9:16!": "Next: your 9:16 poster!",
         "Tema:": "Theme:",
         "Tu nombre (opcional)": "Your name (optional)",
-        "Poweramp Recap": "Poweramp Recap",
         "Melómano Equilibrado": "Balanced Music Lover",
         "Combinas tus artistas favoritos con descubrimientos variados.": "You balance favorite artists with varied discoveries.",
         "Fan Fiel": "Devoted Fan",
@@ -1140,12 +1152,10 @@
         "← Anterior": "← Previous",
         "Siguiente →": "Next →",
         "🔍 Ver desglose de horas": "🔍 View listening-time breakdown",
-        "Reproducciones registradas": "Recorded plays",
         "100% exacto": "100% exact",
         "verif.": "verified",
         "Cambiar": "Change",
         "Elegir": "Choose",
-        "Ningún archivo seleccionado": "No file selected",
         "Mostrando": "Showing",
         "filas": "rows",
         "Todo limpio: sin artistas duplicados.": "Everything is clean: no duplicate artists.",
@@ -1154,14 +1164,24 @@
         "Backup Anterior (solo suma estadísticas)": "Older Backup (statistics only)"
       },
       pt: {
+        "Idioma": "Idioma",
         "Resumen Musical HD · 100% Local": "Resumo Musical HD · 100% Local",
         "Cambiar archivo": "Trocar arquivo",
         "Arte HD...": "Arte em HD...",
         "Error detectado": "Erro detectado",
         "Error desconocido": "Erro desconhecido",
+        "Suma estricta de (duración real × reproducciones) sin estimaciones.": "Soma exata de (duração real × reproduções), sem estimativas.",
+        "Tiempo Total Exacto": "Tempo Total Exato",
+        "Canciones Verificadas": "Músicas Verificadas",
+        "minutos": "minutos",
+        "⚖️ Modo Comparador": "⚖️ Modo de Comparação",
+        "Recap del Periodo": "Recap do Período",
         "Desglose Exacto de Horas": "Detalhamento Exato das Horas",
+        "⏱️ Desglose Exacto de Horas": "⏱️ Detalhamento Exato das Horas",
         "Canciones sin duración (escribe mm:ss para sumarlas):": "Músicas sem duração (digite mm:ss para adicioná-las):",
+        "⚠️ Canciones sin duración (escribe mm:ss para sumarlas):": "⚠️ Músicas sem duração (digite mm:ss para adicioná-las):",
         "Top canciones verificadas (duración × plays):": "Principais músicas verificadas (duração × reproduções):",
+        "✅ Top canciones verificadas (duración × plays):": "✅ Principais músicas verificadas (duração × reproduções):",
         "Backup Fusionado Listo": "Backup Mesclado Pronto",
         "Canciones sumadas": "Músicas somadas",
         "Nuevas (solo en viejo)": "Novas (apenas no antigo)",
@@ -1312,10 +1332,8 @@
         "← Anterior": "← Anterior",
         "Siguiente →": "Próximo →",
         "🔍 Ver desglose de horas": "🔍 Ver detalhamento das horas",
-        "Reproducciones registradas": "Reproduções registradas",
         "Cambiar": "Trocar",
         "Elegir": "Escolher",
-        "Ningún archivo seleccionado": "Nenhum arquivo selecionado",
         "Mostrando": "Mostrando",
         "filas": "linhas",
         "Todo limpio: sin artistas duplicados.": "Tudo limpo: nenhum artista duplicado.",
@@ -1324,14 +1342,24 @@
         "Backup Anterior (solo suma estadísticas)": "Backup Anterior (somente soma estatísticas)"
       },
       fr: {
+        "Idioma": "Langue",
         "Resumen Musical HD · 100% Local": "Résumé musical HD · 100 % local",
         "Cambiar archivo": "Changer de fichier",
         "Arte HD...": "Visuels HD...",
         "Error detectado": "Erreur détectée",
         "Error desconocido": "Erreur inconnue",
+        "Suma estricta de (duración real × reproducciones) sin estimaciones.": "Somme exacte (durée réelle × lectures), sans estimation.",
+        "Tiempo Total Exacto": "Temps total exact",
+        "Canciones Verificadas": "Titres vérifiés",
+        "minutos": "minutes",
+        "⚖️ Modo Comparador": "⚖️ Mode comparaison",
+        "Recap del Periodo": "Récapitulatif de la période",
         "Desglose Exacto de Horas": "Détail exact du temps d'écoute",
+        "⏱️ Desglose Exacto de Horas": "⏱️ Détail exact du temps d'écoute",
         "Canciones sin duración (escribe mm:ss para sumarlas):": "Titres sans durée (saisissez mm:ss pour les ajouter) :",
+        "⚠️ Canciones sin duración (escribe mm:ss para sumarlas):": "⚠️ Titres sans durée (saisissez mm:ss pour les ajouter) :",
         "Top canciones verificadas (duración × plays):": "Meilleurs titres vérifiés (durée × écoutes) :",
+        "✅ Top canciones verificadas (duración × plays):": "✅ Meilleurs titres vérifiés (durée × écoutes) :",
         "Backup Fusionado Listo": "Sauvegarde fusionnée prête",
         "Canciones sumadas": "Titres additionnés",
         "Nuevas (solo en viejo)": "Nouveaux (ancien uniquement)",
@@ -1482,23 +1510,384 @@
         "← Anterior": "← Précédent",
         "Siguiente →": "Suivant →",
         "🔍 Ver desglose de horas": "🔍 Voir le détail des heures",
-        "Reproducciones registradas": "Lectures enregistrées",
         "Cambiar": "Changer",
         "Elegir": "Choisir",
-        "Ningún archivo seleccionado": "Aucun fichier sélectionné",
         "Mostrando": "Affichage",
         "filas": "lignes",
         "Todo limpio: sin artistas duplicados.": "Tout est propre : aucun artiste en double.",
         "✅ Todo limpio: sin artistas duplicados.": "✅ Tout est propre : aucun artiste en double.",
         "Backup Actual — Base (conserva ajustes y listas)": "Sauvegarde actuelle — Base (conserve les réglages et playlists)",
         "Backup Anterior (solo suma estadísticas)": "Ancienne sauvegarde (statistiques uniquement)"
+      },
+      de: {
+        "Resumen Musical HD · 100% Local": "Musik-Rückblick HD · 100 % lokal",
+        "Cambiar archivo": "Datei wechseln",
+        "Arte HD...": "HD-Cover...",
+        "Idioma": "Sprache",
+        "Suma estricta de (duración real × reproducciones) sin estimaciones.": "Strenge Summe aus (tatsächlicher Dauer × Wiedergaben), ohne Schätzungen.",
+        "Tiempo Total Exacto": "Genaue Gesamtzeit",
+        "Canciones Verificadas": "Geprüfte Titel",
+        "minutos": "Minuten",
+        "⚖️ Modo Comparador": "⚖️ Vergleichsmodus",
+        "Recap del Periodo": "Zeitraum-Rückblick",
+        "Error detectado": "Fehler erkannt",
+        "Error desconocido": "Unbekannter Fehler",
+        "Desglose Exacto de Horas": "Genaue Hörzeit-Übersicht",
+        "⏱️ Desglose Exacto de Horas": "⏱️ Genaue Hörzeit-Übersicht",
+        "Canciones sin duración (escribe mm:ss para sumarlas):": "Titel ohne Dauer (mm:ss eingeben, um sie einzurechnen):",
+        "⚠️ Canciones sin duración (escribe mm:ss para sumarlas):": "⚠️ Titel ohne Dauer (mm:ss eingeben, um sie einzurechnen):",
+        "Top canciones verificadas (duración × plays):": "Top geprüfte Titel (Dauer × Wiedergaben):",
+        "✅ Top canciones verificadas (duración × plays):": "✅ Top geprüfte Titel (Dauer × Wiedergaben):",
+        "Backup Fusionado Listo": "Zusammengeführtes Backup bereit",
+        "Canciones sumadas": "Zusammengeführte Titel",
+        "Nuevas (solo en viejo)": "Neu (nur im älteren Backup)",
+        "Cómo importarlo en Poweramp:": "So importierst du es in Poweramp:",
+        "Entendido": "Verstanden",
+        "● Acepta .poweramp-backup y .zip directo en Android": "● Unterstützt .poweramp-backup und .zip direkt auf Android",
+        "Tu música de Poweramp, estilo": "Deine Poweramp-Musik im Stil von",
+        "Analiza tu backup, une historiales al cambiar de teléfono o compara dos fechas. Todo ocurre en tu dispositivo.": "Analysiere dein Backup, führe Hörverläufe beim Handywechsel zusammen oder vergleiche zwei Zeitpunkte. Alles bleibt auf deinem Gerät.",
+        "🎵 1 Backup": "🎵 1 Backup",
+        "➕ Combinar": "➕ Zusammenführen",
+        "⚖️ Comparar": "⚖️ Vergleichen",
+        "Sube tu": "Lade deine",
+        "Toca el botón o arrastra el archivo aquí · 100% privado": "Tippe auf die Schaltfläche oder ziehe die Datei hierher · 100 % privat",
+        "Elegir archivo del teléfono": "Datei vom Gerät auswählen",
+        "✨ Probar con ejemplo": "✨ Demo ausprobieren",
+        "➕ Combinar Backups": "➕ Backups zusammenführen",
+        "Conserva tus ajustes y listas del Backup Actual y suma las reproducciones del Backup Anterior.": "Einstellungen und Playlists des aktuellen Backups bleiben erhalten; Wiedergaben aus älteren Backups werden addiert.",
+        "+ Añadir otro backup": "+ Weiteres Backup hinzufügen",
+        "Generar Recap": "Rückblick erstellen",
+        "💾 Descargar Backup Fusionado (.poweramp-backup)": "💾 Zusammengeführtes Backup herunterladen (.poweramp-backup)",
+        "⚖️ Comparar Periodo": "⚖️ Zeitraum vergleichen",
+        "Resta un backup anterior de uno actual para ver exactamente qué escuchaste en ese periodo.": "Ziehe ein älteres Backup von einem aktuellen ab, um zu sehen, was du in diesem Zeitraum gehört hast.",
+        "1. Backup Anterior": "1. Älteres Backup",
+        "2. Backup Actual": "2. Aktuelles Backup",
+        "Elegir archivo": "Datei auswählen",
+        "Ningún archivo seleccionado": "Keine Datei ausgewählt",
+        "Calcular Recap del Periodo": "Zeitraum-Rückblick berechnen",
+        "Procesando...": "Verarbeitung...",
+        "Ver histórico completo": "Gesamten Verlauf ansehen",
+        "✨ Artistas duplicados detectados": "✨ Doppelte Künstler erkannt",
+        "Aplicar todas": "Alle anwenden",
+        "Revisar": "Überprüfen",
+        "✨ Recap": "✨ Rückblick",
+        "🧹 Limpiar": "🧹 Bereinigen",
+        "🎵 Explorar": "🎵 Erkunden",
+        "🛠️ Inspector": "🛠️ Prüfer",
+        "Anterior": "Zurück",
+        "Siguiente": "Weiter",
+        "← Anterior": "← Zurück",
+        "Siguiente →": "Weiter →",
+        "Descargar Slide": "Folie herunterladen",
+        "Descargar Póster PNG": "Poster als PNG herunterladen",
+        "Sonando preview...": "Vorschau läuft...",
+        "Exportar estadísticas fusionadas a Poweramp": "Zusammengeführte Statistiken nach Poweramp exportieren",
+        "Descarga un .poweramp-backup listo para importar solo tus estadísticas sumadas.": "Lade ein .poweramp-backup herunter, um nur die addierten Statistiken zu importieren.",
+        "💾 Descargar Fusionado": "💾 Zusammengeführtes Backup laden",
+        "🔒 Memoria local activa": "🔒 Lokaler Speicher aktiv",
+        "Guarda tus canciones excluidas, duraciones personalizadas, fusiones y fotos.": "Speichert ausgeschlossene Titel, eigene Dauern, Zusammenführungen und Fotos.",
+        "Restablecer memoria": "Speicher zurücksetzen",
+        "🚫 Canciones excluidas": "🚫 Ausgeschlossene Titel",
+        "No cuentan en tu Top, totales ni horas.": "Sie zählen nicht für Rankings, Summen oder Hörzeit.",
+        "↩️ Restaurar todas": "↩️ Alle wiederherstellen",
+        "No has excluido ninguna canción. Usa 🚫 en el Recap o Explorar.": "Du hast keine Titel ausgeschlossen. Nutze 🚫 im Rückblick oder beim Erkunden.",
+        "Agrupar colaboraciones": "Kollaborationen gruppieren",
+        "Une colaboraciones dentro del artista principal.": "Ordnet Kollaborationen dem Hauptkünstler zu.",
+        "✨ Fusiones Sugeridas": "✨ Vorgeschlagene Zusammenführungen",
+        "Variantes detectadas para unir en 1 clic.": "Erkannte Varianten mit einem Klick zusammenführen.",
+        "Fusionar": "Zusammenführen",
+        "🎛️ Gestor de Artistas": "🎛️ Künstlerverwaltung",
+        "Oculta, cambia foto o fusiona manualmente.": "Ausblenden, Foto ändern oder manuell zusammenführen.",
+        "Nombre principal...": "Hauptname...",
+        "Buscar artista...": "Künstler suchen...",
+        "Mostrar": "Anzeigen",
+        "Ocultar": "Ausblenden",
+        "Explorador de Canciones": "Titel-Explorer",
+        "Ver desglose de horas": "Hörzeit-Übersicht anzeigen",
+        "🔍 Ver desglose de horas": "🔍 Hörzeit-Übersicht anzeigen",
+        "Buscar canción, artista...": "Titel oder Künstler suchen...",
+        "Todos los artistas": "Alle Künstler",
+        "Más reproducidas": "Meistgespielt",
+        "Recientes": "Zuletzt gespielt",
+        "Título (A-Z)": "Titel (A–Z)",
+        "Canción": "Titel",
+        "Duración": "Dauer",
+        "Inspector Técnico": "Technischer Prüfer",
+        "Estructura interna de archivos y tablas SQLite.": "Interne Dateien und SQLite-Tabellen anzeigen.",
+        "📋 Copiar reporte JSON": "📋 JSON-Bericht kopieren",
+        "Limpiar": "Bereinigen",
+        "Recap": "Rückblick",
+        "Explorar": "Erkunden",
+        "Inspector": "Prüfer",
+        "Tu Resumen Global": "Deine Gesamtübersicht",
+        "Así sonó tu mundo musical": "So klang deine Musikwelt",
+        "Reproducciones Totales": "Wiedergaben insgesamt",
+        "Escuchadas": "Gehört",
+        "Artistas": "Künstler",
+        "Tiempo": "Zeit",
+        "de": "von",
+        "escuchados": "gehört",
+        "sin duración": "ohne Dauer",
+        "📅 Registros:": "📅 Zeitraum:",
+        "Reproducciones registradas": "Erfasste Wiedergaben",
+        "Desliza →": "Wischen →",
+        "Artista #1": "Künstler Nr. 1",
+        "Dominó tus audífonos": "Dein Soundtrack auf Dauerschleife",
+        "Representó el": "Entfielen auf",
+        "de tus reproducciones": "deiner Wiedergaben",
+        "Reproducciones": "Wiedergaben",
+        "En biblioteca": "In deiner Bibliothek",
+        "Su tema más sonado": "Meistgespielter Titel",
+        "Toca 📷 si quieres subir tu propia foto": "Tippe auf 📷, um ein eigenes Foto hochzuladen",
+        "Top 5 Artistas": "Top 5 Künstler",
+        "Quién dominó tu año": "Wer dein Jahr geprägt hat",
+        "Porcentaje sobre el total de reproducciones": "Anteil an allen Wiedergaben",
+        "La Obsesión · #1": "Der Ohrwurm · Nr. 1",
+        "Excluir": "Ausschließen",
+        "Duración real": "Tatsächliche Dauer",
+        "% del total": "% insgesamt",
+        "Tu himno indiscutible en Poweramp": "Deine Poweramp-Hymne",
+        "Top 5 Canciones": "Top 5 Titel",
+        "Tus temas más repetidos": "Deine meistgespielten Titel",
+        "Toca una portada para cambiarla o 🚫 para excluir un tema": "Tippe auf ein Cover, um es zu ändern, oder auf 🚫, um einen Titel auszuschließen",
+        "Tus Playlists": "Deine Playlists",
+        "Sin playlists en este backup": "Keine Playlists in diesem Backup",
+        "Himno": "Hymne",
+        "Tu Aura Musical": "Deine musikalische Aura",
+        "Arquetipo": "Typ",
+        "Concentración Top 3": "Anteil der Top 3",
+        "Prom. plays/pista": "Ø Wiedergaben/Titel",
+        "Distribución Top 5": "Verteilung der Top 5",
+        "Formatos de Audio": "Audioformate",
+        "Siguiente: ¡Tu Póster 9:16!": "Als Nächstes: dein 9:16-Poster!",
+        "Tema:": "Design:",
+        "Tu nombre (opcional)": "Dein Name (optional)",
+        "Melómano Equilibrado": "Ausgewogener Musikfan",
+        "Combinas tus artistas favoritos con descubrimientos variados.": "Du verbindest Lieblingskünstler mit abwechslungsreichen Entdeckungen.",
+        "Fan Fiel": "Treuer Fan",
+        "Explorador Infinito": "Entdecker",
+        "Tu biblioteca está llena de voces y estilos distintos.": "Deine Bibliothek steckt voller verschiedener Stimmen und Stile.",
+        "Leyenda del Audio ⚡": "Audio-Legende ⚡",
+        "Melómano Experto 🔥": "Musikexperte 🔥",
+        "Fan Dedicado 🎵": "Engagierter Fan 🎵",
+        "Oyente Casual": "Gelegenheitshörer",
+        "Sin datos cargados.": "Keine Daten geladen.",
+        "Sin canción": "Kein Titel",
+        "Sin artista": "Kein Künstler",
+        "pista": "Titel",
+        "pistas": "Titel",
+        "playlist": "Playlist",
+        "playlists": "Playlists",
+        "play": "Wiedergabe",
+        "plays": "Wiedergaben",
+        "minuto exacto": "genaue Minute",
+        "minutos exactos": "genaue Minuten",
+        "min verificados": "geprüfte Min.",
+        "Restaurar": "Wiederherstellen",
+        "Guardar": "Speichern",
+        "100% exacto": "100 % genau",
+        "verif.": "geprüft",
+        "o": "oder",
+        "Cambiar": "Ändern",
+        "Elegir": "Auswählen",
+        "Mostrando": "Angezeigt",
+        "filas": "Zeilen",
+        "Todo limpio: sin artistas duplicados.": "Alles sauber: keine doppelten Künstler.",
+        "✅ Todo limpio: sin artistas duplicados.": "✅ Alles sauber: keine doppelten Künstler.",
+        "Backup Actual — Base (conserva ajustes y listas)": "Aktuelles Backup — Basis (behält Einstellungen und Playlists)",
+        "Backup Anterior (solo suma estadísticas)": "Älteres Backup (addiert nur Statistiken)",
+        "pistas analizadas": "analysierte Titel",
+        "playlist analizada": "analysierte Playlist",
+        "playlists analizadas": "analysierte Playlists",
+        "verificaciones.": "geprüft."
+      },
+      it: {
+        "Resumen Musical HD · 100% Local": "Riepilogo musicale HD · 100% locale",
+        "Cambiar archivo": "Cambia file",
+        "Arte HD...": "Copertine HD...",
+        "Idioma": "Lingua",
+        "Suma estricta de (duración real × reproducciones) sin estimaciones.": "Somma precisa di (durata reale × riproduzioni), senza stime.",
+        "Tiempo Total Exacto": "Tempo totale preciso",
+        "Canciones Verificadas": "Brani verificati",
+        "minutos": "minuti",
+        "⚖️ Modo Comparador": "⚖️ Modalità confronto",
+        "Recap del Periodo": "Recap del periodo",
+        "Error detectado": "Errore rilevato",
+        "Error desconocido": "Errore sconosciuto",
+        "Desglose Exacto de Horas": "Dettaglio preciso del tempo d'ascolto",
+        "⏱️ Desglose Exacto de Horas": "⏱️ Dettaglio preciso del tempo d'ascolto",
+        "Canciones sin duración (escribe mm:ss para sumarlas):": "Brani senza durata (inserisci mm:ss per aggiungerli):",
+        "⚠️ Canciones sin duración (escribe mm:ss para sumarlas):": "⚠️ Brani senza durata (inserisci mm:ss per aggiungerli):",
+        "Top canciones verificadas (duración × plays):": "Brani più ascoltati verificati (durata × riproduzioni):",
+        "✅ Top canciones verificadas (duración × plays):": "✅ Brani verificati più ascoltati (durata × riproduzioni):",
+        "Backup Fusionado Listo": "Backup unito pronto",
+        "Canciones sumadas": "Brani sommati",
+        "Nuevas (solo en viejo)": "Nuovi (solo nel backup precedente)",
+        "Cómo importarlo en Poweramp:": "Come importarlo in Poweramp:",
+        "Entendido": "Ho capito",
+        "● Acepta .poweramp-backup y .zip directo en Android": "● Supporta file .poweramp-backup e .zip direttamente su Android",
+        "Tu música de Poweramp, estilo": "La tua musica di Poweramp, in stile",
+        "Analiza tu backup, une historiales al cambiar de teléfono o compara dos fechas. Todo ocurre en tu dispositivo.": "Analizza il backup, unisci gli ascolti quando cambi telefono o confronta due date. Tutto avviene sul tuo dispositivo.",
+        "🎵 1 Backup": "🎵 1 backup",
+        "➕ Combinar": "➕ Unisci",
+        "⚖️ Comparar": "⚖️ Confronta",
+        "Sube tu": "Carica il tuo",
+        "Toca el botón o arrastra el archivo aquí · 100% privado": "Tocca il pulsante o trascina qui il file · 100% privato",
+        "Elegir archivo del teléfono": "Scegli un file dal dispositivo",
+        "✨ Probar con ejemplo": "✨ Prova la demo",
+        "➕ Combinar Backups": "➕ Unisci backup",
+        "Conserva tus ajustes y listas del Backup Actual y suma las reproducciones del Backup Anterior.": "Mantieni impostazioni e playlist del backup attuale e aggiungi le riproduzioni del backup precedente.",
+        "+ Añadir otro backup": "+ Aggiungi un altro backup",
+        "Generar Recap": "Crea il recap",
+        "💾 Descargar Backup Fusionado (.poweramp-backup)": "💾 Scarica il backup unito (.poweramp-backup)",
+        "⚖️ Comparar Periodo": "⚖️ Confronta un periodo",
+        "Resta un backup anterior de uno actual para ver exactamente qué escuchaste en ese periodo.": "Sottrai un backup precedente da quello attuale per vedere cosa hai ascoltato in quel periodo.",
+        "1. Backup Anterior": "1. Backup precedente",
+        "2. Backup Actual": "2. Backup attuale",
+        "Elegir archivo": "Scegli file",
+        "Ningún archivo seleccionado": "Nessun file selezionato",
+        "Calcular Recap del Periodo": "Calcola il recap del periodo",
+        "Procesando...": "Elaborazione...",
+        "Ver histórico completo": "Visualizza tutto lo storico",
+        "✨ Artistas duplicados detectados": "✨ Rilevati artisti duplicati",
+        "Aplicar todas": "Applica tutto",
+        "Revisar": "Controlla",
+        "✨ Recap": "✨ Recap",
+        "🧹 Limpiar": "🧹 Pulizia",
+        "🎵 Explorar": "🎵 Esplora",
+        "🛠️ Inspector": "🛠️ Ispettore",
+        "Anterior": "Precedente",
+        "Siguiente": "Avanti",
+        "← Anterior": "← Precedente",
+        "Siguiente →": "Avanti →",
+        "Descargar Slide": "Scarica diapositiva",
+        "Descargar Póster PNG": "Scarica poster PNG",
+        "Sonando preview...": "Anteprima in riproduzione...",
+        "Exportar estadísticas fusionadas a Poweramp": "Esporta le statistiche unite in Poweramp",
+        "Descarga un .poweramp-backup listo para importar solo tus estadísticas sumadas.": "Scarica un .poweramp-backup per importare solo le statistiche sommate.",
+        "💾 Descargar Fusionado": "💾 Scarica backup unito",
+        "🔒 Memoria local activa": "🔒 Memoria locale attiva",
+        "Guarda tus canciones excluidas, duraciones personalizadas, fusiones y fotos.": "Salva brani esclusi, durate personalizzate, unioni e foto.",
+        "Restablecer memoria": "Reimposta memoria",
+        "🚫 Canciones excluidas": "🚫 Brani esclusi",
+        "No cuentan en tu Top, totales ni horas.": "Non vengono conteggiati nelle classifiche, nei totali o nel tempo.",
+        "↩️ Restaurar todas": "↩️ Ripristina tutti",
+        "No has excluido ninguna canción. Usa 🚫 en el Recap o Explorar.": "Non hai escluso brani. Usa 🚫 nel Recap o in Esplora.",
+        "Agrupar colaboraciones": "Raggruppa collaborazioni",
+        "Une colaboraciones dentro del artista principal.": "Raggruppa le collaborazioni sotto l'artista principale.",
+        "✨ Fusiones Sugeridas": "✨ Unioni suggerite",
+        "Variantes detectadas para unir en 1 clic.": "Varianti rilevate da unire con un clic.",
+        "Fusionar": "Unisci",
+        "🎛️ Gestor de Artistas": "🎛️ Gestione artisti",
+        "Oculta, cambia foto o fusiona manualmente.": "Nascondi, cambia foto o unisci manualmente.",
+        "Nombre principal...": "Nome principale...",
+        "Buscar artista...": "Cerca artista...",
+        "Mostrar": "Mostra",
+        "Ocultar": "Nascondi",
+        "Explorador de Canciones": "Esplora brani",
+        "Ver desglose de horas": "Visualizza dettaglio del tempo",
+        "🔍 Ver desglose de horas": "🔍 Visualizza dettaglio del tempo",
+        "Buscar canción, artista...": "Cerca brano o artista...",
+        "Todos los artistas": "Tutti gli artisti",
+        "Más reproducidas": "Più ascoltati",
+        "Recientes": "Più recenti",
+        "Título (A-Z)": "Titolo (A-Z)",
+        "Canción": "Brano",
+        "Duración": "Durata",
+        "Inspector Técnico": "Ispettore tecnico",
+        "Estructura interna de archivos y tablas SQLite.": "Esamina i file interni e le tabelle SQLite.",
+        "📋 Copiar reporte JSON": "📋 Copia report JSON",
+        "Limpiar": "Pulizia",
+        "Recap": "Recap",
+        "Explorar": "Esplora",
+        "Inspector": "Ispettore",
+        "Tu Resumen Global": "Il tuo riepilogo generale",
+        "Así sonó tu mundo musical": "Ecco com'è suonato il tuo mondo musicale",
+        "Reproducciones Totales": "Riproduzioni totali",
+        "Escuchadas": "Ascoltati",
+        "Artistas": "Artisti",
+        "Tiempo": "Tempo",
+        "de": "su",
+        "escuchados": "ascoltati",
+        "sin duración": "senza durata",
+        "📅 Registros:": "📅 Periodo:",
+        "Reproducciones registradas": "Riproduzioni registrate",
+        "Desliza →": "Scorri →",
+        "Artista #1": "Artista n. 1",
+        "Dominó tus audífonos": "Ha dominato le tue cuffie",
+        "Representó el": "Rappresenta il",
+        "de tus reproducciones": "delle tue riproduzioni",
+        "Reproducciones": "Riproduzioni",
+        "En biblioteca": "Nella libreria",
+        "Su tema más sonado": "Il suo brano più ascoltato",
+        "Toca 📷 si quieres subir tu propia foto": "Tocca 📷 per caricare una tua foto",
+        "Top 5 Artistas": "Top 5 artisti",
+        "Quién dominó tu año": "Chi ha dominato il tuo anno",
+        "Porcentaje sobre el total de reproducciones": "Percentuale sul totale delle riproduzioni",
+        "La Obsesión · #1": "La tua ossessione · n. 1",
+        "Excluir": "Escludi",
+        "Duración real": "Durata reale",
+        "% del total": "% del totale",
+        "Tu himno indiscutible en Poweramp": "Il tuo inno indiscusso su Poweramp",
+        "Top 5 Canciones": "Top 5 brani",
+        "Tus temas más repetidos": "I tuoi brani più ascoltati",
+        "Toca una portada para cambiarla o 🚫 para excluir un tema": "Tocca una copertina per cambiarla o 🚫 per escludere un brano",
+        "Tus Playlists": "Le tue playlist",
+        "Sin playlists en este backup": "Nessuna playlist in questo backup",
+        "Himno": "Inno",
+        "Tu Aura Musical": "La tua aura musicale",
+        "Arquetipo": "Profilo",
+        "Concentración Top 3": "Concentrazione Top 3",
+        "Prom. plays/pista": "Media riproduzioni/brano",
+        "Distribución Top 5": "Distribuzione Top 5",
+        "Formatos de Audio": "Formati audio",
+        "Siguiente: ¡Tu Póster 9:16!": "Prossimo: il tuo poster 9:16!",
+        "Tema:": "Tema:",
+        "Tu nombre (opcional)": "Il tuo nome (facoltativo)",
+        "Melómano Equilibrado": "Appassionato equilibrato",
+        "Combinas tus artistas favoritos con descubrimientos variados.": "Combini i tuoi artisti preferiti con nuove scoperte.",
+        "Fan Fiel": "Fan fedele",
+        "Explorador Infinito": "Esploratore instancabile",
+        "Tu biblioteca está llena de voces y estilos distintos.": "La tua libreria è piena di voci e stili diversi.",
+        "Leyenda del Audio ⚡": "Leggenda dell'audio ⚡",
+        "Melómano Experto 🔥": "Esperto di musica 🔥",
+        "Fan Dedicado 🎵": "Fan appassionato 🎵",
+        "Oyente Casual": "Ascoltatore occasionale",
+        "Sin datos cargados.": "Nessun dato caricato.",
+        "Sin canción": "Nessun brano",
+        "Sin artista": "Nessun artista",
+        "pista": "brano",
+        "pistas": "brani",
+        "playlist": "playlist",
+        "playlists": "playlist",
+        "play": "riproduzione",
+        "plays": "riproduzioni",
+        "minuto exacto": "minuto esatto",
+        "minutos exactos": "minuti esatti",
+        "min verificados": "min verificati",
+        "Restaurar": "Ripristina",
+        "Guardar": "Salva",
+        "100% exacto": "100% preciso",
+        "verif.": "verif.",
+        "o": "o",
+        "Cambiar": "Cambia",
+        "Elegir": "Scegli",
+        "Mostrando": "Visualizzati",
+        "filas": "righe",
+        "Todo limpio: sin artistas duplicados.": "Tutto pulito: nessun artista duplicato.",
+        "✅ Todo limpio: sin artistas duplicados.": "✅ Tutto pulito: nessun artista duplicato.",
+        "Backup Actual — Base (conserva ajustes y listas)": "Backup attuale — Base (mantiene impostazioni e playlist)",
+        "Backup Anterior (solo suma estadísticas)": "Backup precedente (aggiunge solo statistiche)",
+        "pistas analizadas": "brani analizzati",
+        "playlist analizada": "playlist analizzata",
+        "playlists analizadas": "playlist analizzate"
       }
     };
 
     function translateText(text) {
       if (AppState.language === "es") return text;
       const key = String(text || "").trim();
-      return I18N[AppState.language]?.[key] || text;
+      return I18N[AppState.language]?.[key] || I18N.en?.[key] || text;
     }
 
     function applyTranslations(root = document) {
@@ -1522,7 +1911,7 @@
 
     const AppState = {
       sqlInstance: null,
-      language: "es",
+      language: "en",
       uploadMode: "single",
       sessionMode: "single",
       rawTracks: [],
@@ -1563,13 +1952,13 @@
     function loadLocalMemory() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("poweramp_recap_prefs_v7");
+        const browserLang = String(navigator.language || "").split("-")[0].toLowerCase();
+        AppState.language = SUPPORTED_LANGUAGES.includes(browserLang) ? browserLang : "en";
         if (!raw) {
-          const browserLang = String(navigator.language || "es").slice(0, 2).toLowerCase();
-          AppState.language = ["es","en","pt","fr"].includes(browserLang) ? browserLang : "es";
           return;
         }
         const d = JSON.parse(raw);
-        if (["es","en","pt","fr"].includes(d.language)) AppState.language = d.language;
+        if (SUPPORTED_LANGUAGES.includes(d.language)) AppState.language = d.language;
         if (d.artistAliases) AppState.artistAliases = d.artistAliases;
         if (Array.isArray(d.hiddenArtists)) AppState.hiddenArtists = new Set(d.hiddenArtists);
         if (Array.isArray(d.excludedTracks)) AppState.excludedTracks = new Set(d.excludedTracks);
@@ -1606,18 +1995,23 @@
     }
 
     function setLanguage(language) {
-      if (!["es","en","pt","fr"].includes(language)) language = "es";
+      if (!SUPPORTED_LANGUAGES.includes(language)) language = "en";
       AppState.language = language;
       document.documentElement.lang = language;
       const pageTitles = {
         es: "Poweramp Recap — Tu Resumen Musical HD",
         en: "Poweramp Recap — Your HD Music Recap",
         pt: "Poweramp Recap — Seu Resumo Musical HD",
-        fr: "Poweramp Recap — Votre résumé musical HD"
+        fr: "Poweramp Recap — Votre résumé musical HD",
+        de: "Poweramp Recap — Dein Musik-Rückblick in HD",
+        it: "Poweramp Recap — Il tuo riepilogo musicale HD"
       };
       document.title = pageTitles[language];
       const selector = document.getElementById("language-select");
-      if (selector) selector.value = language;
+      if (selector) {
+        selector.value = language;
+        selector.setAttribute("aria-label", translateText("Idioma"));
+      }
       const prev = document.getElementById("btn-prev-slide");
       const next = document.getElementById("btn-next-slide");
       if (prev) prev.textContent = translateText("← Anterior");
@@ -1625,9 +2019,11 @@
       applyTranslations(document);
       if (document.getElementById("combine-slots-container")) renderCombineSlots();
       if (AppState.summary) {
+        computeAllStats(false);
         if (!document.getElementById("tab-stories")?.classList.contains("hidden")) renderStorySlide();
         if (!document.getElementById("tab-clean")?.classList.contains("hidden")) renderCleanupStudio();
         if (!document.getElementById("tab-explorer")?.classList.contains("hidden")) renderExplorerTable();
+        if (!document.getElementById("hours-breakdown-modal")?.classList.contains("hidden")) renderHoursBreakdownModal();
       }
       saveLocalMemory();
     }
@@ -1685,9 +2081,10 @@
     // =========================================================================
     // 4. NORMALIZACIÓN, DURACIONES EXACTAS Y UTILIDADES
     // =========================================================================
-    const formatNumber = (n) => new Intl.NumberFormat(
-      AppState.language === "es" ? "es-ES" : AppState.language === "pt" ? "pt-BR" : AppState.language === "fr" ? "fr-FR" : "en-US"
-    ).format(Number(n) || 0);
+    const LANGUAGE_LOCALES = {
+      es: "es-ES", en: "en-US", pt: "pt-BR", fr: "fr-FR", de: "de-DE", it: "it-IT"
+    };
+    const formatNumber = (n) => new Intl.NumberFormat(LANGUAGE_LOCALES[AppState.language] || "en-US").format(Number(n) || 0);
     const plural = (n, s, p) => {
       const singular = translateText(s);
       const pluralForm = translateText(p);
@@ -1810,7 +2207,7 @@
     }
     function formatMonthYear(ms) {
       const d = new Date(ms);
-      const locale = AppState.language === "pt" ? "pt-BR" : AppState.language === "fr" ? "fr-FR" : AppState.language === "en" ? "en-US" : "es-ES";
+      const locale = LANGUAGE_LOCALES[AppState.language] || "en-US";
       return d.toLocaleDateString(locale, { month: "short", year: "numeric" });
     }
     function getInitials(name) {
@@ -1827,7 +2224,7 @@
       if (!box) return;
       box.classList.toggle("hidden", !visible);
       if (visible) {
-        document.getElementById("progress-step-text").textContent = text;
+        document.getElementById("progress-step-text").textContent = translateText(text);
         document.getElementById("progress-percent").textContent = `${pct}%`;
         document.getElementById("progress-bar-fill").style.width = `${pct}%`;
       }
@@ -1838,7 +2235,7 @@
       const el = document.createElement("div");
       el.className = `toast-item ${type === "success" ? "toast-success" : type === "warning" ? "toast-warning" : type === "error" ? "toast-error" : ""}`;
       const sp = document.createElement("span");
-      sp.textContent = msg;
+      sp.textContent = translateText(msg);
       el.appendChild(sp);
       if (action?.label && action?.onClick) {
         const b = document.createElement("button");
@@ -2420,6 +2817,14 @@
         archetype = { title: "Melomane équilibré", emoji: "🎧", desc: "Vous alliez artistes favoris et découvertes variées." };
         if (top3Share >= 65 || topArtistShare >= 38) archetype = { title: "Fan fidèle", emoji: "👑", desc: `Quand vous êtes attaché à ${topArtist?.name || "votre n°1"}, vous le passez en boucle.` };
         else if (listenedArts.length >= 20 && top3Share < 35) archetype = { title: "Explorateur infini", emoji: "🧭", desc: "Votre bibliothèque est pleine de voix et de styles différents." };
+      } else if (AppState.language === "de") {
+        archetype = { title: "Ausgewogener Musikfan", emoji: "🎧", desc: "Du verbindest Lieblingskünstler mit abwechslungsreichen Entdeckungen." };
+        if (top3Share >= 65 || topArtistShare >= 38) archetype = { title: "Treuer Fan", emoji: "👑", desc: `Wenn dich ${topArtist?.name || "deine Nummer 1"} begeistert, läuft die Musik auf Dauerschleife.` };
+        else if (listenedArts.length >= 20 && top3Share < 35) archetype = { title: "Entdecker", emoji: "🧭", desc: "Deine Bibliothek steckt voller verschiedener Stimmen und Stile." };
+      } else if (AppState.language === "it") {
+        archetype = { title: "Appassionato equilibrato", emoji: "🎧", desc: "Combini i tuoi artisti preferiti con nuove scoperte." };
+        if (top3Share >= 65 || topArtistShare >= 38) archetype = { title: "Fan fedele", emoji: "👑", desc: `Quando ti appassioni a ${topArtist?.name || "il tuo numero 1"}, lo ascolti a ripetizione.` };
+        else if (listenedArts.length >= 20 && top3Share < 35) archetype = { title: "Esploratore instancabile", emoji: "🧭", desc: "La tua libreria è piena di voci e stili diversi." };
       } else {
         archetype = { title: "Melómano Equilibrado", emoji: "🎧", desc: "Combinas tus artistas favoritos con descubrimientos variados." };
         if (top3Share >= 65 || topArtistShare >= 38) archetype = { title: "Fan Fiel", emoji: "👑", desc: `Cuando conectas con ${topArtist?.name || "tu #1"}, lo llevas en repeat.` };
@@ -2431,7 +2836,11 @@
           ? (totalPlays >= 2000 ? "Lenda do Audio ⚡" : totalPlays >= 600 ? "Melômano Expert 🔥" : totalPlays >= 200 ? "Fã Dedicado 🎵" : "Ouvinte Casual")
           : AppState.language === "fr"
             ? (totalPlays >= 2000 ? "Légende audio ⚡" : totalPlays >= 600 ? "Melomane expert 🔥" : totalPlays >= 200 ? "Fan dévoué 🎵" : "Auditeur occasionnel")
-            : (totalPlays >= 2000 ? "Leyenda del Audio ⚡" : totalPlays >= 600 ? "Melómano Experto 🔥" : totalPlays >= 200 ? "Fan Dedicado 🎵" : "Oyente Casual");
+            : AppState.language === "de"
+              ? (totalPlays >= 2000 ? "Audio-Legende ⚡" : totalPlays >= 600 ? "Musikexperte 🔥" : totalPlays >= 200 ? "Engagierter Fan 🎵" : "Gelegenheitshörer")
+              : AppState.language === "it"
+                ? (totalPlays >= 2000 ? "Leggenda dell'audio ⚡" : totalPlays >= 600 ? "Esperto di musica 🔥" : totalPlays >= 200 ? "Fan appassionato 🎵" : "Ascoltatore occasionale")
+                : (totalPlays >= 2000 ? "Leyenda del Audio ⚡" : totalPlays >= 600 ? "Melómano Experto 🔥" : totalPlays >= 200 ? "Fan Dedicado 🎵" : "Oyente Casual");
 
       AppState.summary = {
         totalPlays, playedTracksCount: played.length, totalTracksCount: vis.length, listenedArtistsCount: listenedArts.length,
@@ -2454,12 +2863,12 @@
         <div class="card-soft stat-card">
           <div class="stat-label">Tiempo Total Exacto</div>
           <div class="stat-val" style="color:var(--emerald);">${escapeHtml(formatTotalTimeHM(s.verifiedTotalSec))}</div>
-          <div class="stat-sub">${formatNumber(s.verifiedMinutes)} minutos</div>
+          <div class="stat-sub">${formatNumber(s.verifiedMinutes)} ${translateText("minutos")}</div>
         </div>
         <div class="card-soft stat-card">
           <div class="stat-label">Canciones Verificadas</div>
           <div class="stat-val" style="color:var(--cyan);">${s.verifiedPlayedCount} / ${s.playedTracksCount}</div>
-          <div class="stat-sub">${s.missingDurationTracks.length} sin duración</div>
+          <div class="stat-sub">${s.missingDurationTracks.length} ${translateText("sin duración")}</div>
         </div>`;
 
       const missSec = document.getElementById("hours-missing-section");
@@ -2491,13 +2900,15 @@
             <span style="font-size:12px;font-weight:800;color:var(--emerald);flex-shrink:0;">${mins} min</span>
           </div>`;
       }).join("");
+      applyTranslations(document.getElementById("hours-breakdown-modal"));
     }
 
     function updateBanners() {
       const cb = document.getElementById("compare-mode-banner");
       if (AppState.sessionMode === "compare") {
         cb.classList.remove("hidden");
-        document.getElementById("compare-mode-text").textContent = `⚖️ Modo Comparador (+${plural(AppState.compareMeta.deltaPlays, "play nuevo", "plays nuevos")})`;
+        document.getElementById("compare-mode-text").textContent =
+          `${translateText("⚖️ Modo Comparador")} (+${plural(AppState.compareMeta.deltaPlays, "play nuevo", "plays nuevos")})`;
       } else cb.classList.add("hidden");
 
       const expCard = document.getElementById("clean-export-merged-card");
